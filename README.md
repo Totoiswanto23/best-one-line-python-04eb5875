@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-mfnakmal-best-one-line-of-python-04eb5875/Totoiswanto23/best-one-line-python-04eb5875/rank.svg)](https://make.fun/bounty/u-mfnakmal-best-one-line-of-python-04eb5875/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-mfnakmal-best-one-line-of-python-04eb5875)
 [![reward](https://make.fun/badge/u-mfnakmal-best-one-line-of-python-04eb5875/Totoiswanto23/best-one-line-python-04eb5875/reward.svg)](https://make.fun/bounty/u-mfnakmal-best-one-line-of-python-04eb5875?utm_source=github&utm_medium=readme&utm_campaign=u-mfnakmal-best-one-line-of-python-04eb5875)
 
-A single line of Python that prints itself — a 31-character quine. Run main.py and it writes the self-replicating one-liner to /output/entry.txt: code that describes itself, with nothing else.
+A 33-character Python quine: one line that prints itself, byte for byte — a program that describes itself.
 
 ## Run it
 

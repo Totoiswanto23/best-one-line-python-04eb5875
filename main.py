@@ -1,23 +1,25 @@
-"""Best One Line of Python — a quine: one line of Python that prints itself.
+"""Best One Line of Python — a 33-character quine.
 
-The entry (the one line this program writes to /output/entry.txt) is a quine:
-run it, and its output is byte-for-byte the line itself. Self-replication in
-31 characters — the shortest honest demonstration that code can describe
-itself. It needs no input, no files and no network: just Python.
+The entry is a single line of Python that, when run, prints itself
+byte for byte: a program that describes itself. It is one expression,
+no semicolons: a walrus assignment binds the template string to t,
+then %-formatting rebuilds the line — %r for the repr of the string,
+%% for a literal percent sign — so the output is the source itself.
 """
 
 import os
 
-LINE = "s='s=%r;print(s%%s)';print(s%s)"
-
-OUTPUT = os.environ.get("MAKEFUN_OUTPUT", "/output/entry.txt")
+ENTRY = "print((t:='print((t:=%r)%%t)')%t)"
 
 
 def main() -> None:
-    os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
-    with open(OUTPUT, "w", encoding="utf-8") as f:
-        f.write(LINE)
-    print(LINE)
+    output = os.environ.get("MAKEFUN_OUTPUT", "/output/entry.txt")
+    parent = os.path.dirname(output)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    with open(output, "w", encoding="utf-8", newline="") as f:
+        f.write(ENTRY)
+    print(ENTRY)
 
 
 if __name__ == "__main__":
